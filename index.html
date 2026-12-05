@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 Portfolio — EUNGYO</title>
+<meta name="description" content="2026 Brand Design Portfolio — 이은교">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main id="home">
+
+  <!-- 1. Cover -->
+  <section id="cover" class="screen">
+    <div class="bar"><span>2026 PORTFOLIO</span></div>
+    <h1 class="cover-title">2026<br>PORTFOLIO<br>BRAND DESIGN</h1>
+    <p class="cover-sub">BRAND · PACKAGE · POSTER DESIGN</p>
+    <button id="toProfile" class="arrow" aria-label="다음 페이지로 이동">
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg>
+    </button>
+  </section>
+
+  <!-- 2. Eungyo + projects -->
+  <section id="profile" class="screen">
+    <div class="bar"><span>2026 PORTFOLIO</span><span>02</span></div>
+
+    <div class="profile-top">
+      <div class="name-block">
+        <h2 class="name">EUNGYO</h2>
+        <p class="contact">
+          <span>2005.10.26</span>
+          <a href="mailto:leeeungue123@naver.com">leeeungue123@naver.com</a>
+        </p>
+      </div>
+      <dl class="info">
+        <div><dt>학력</dt><dd>명지대학교 디지털 콘텐츠 디자인학과 <span class="dim">2025.03 ~</span></dd></div>
+        <div><dt>자격증</dt><dd>GTQ 2급</dd></div>
+        <div><dt>사용 툴</dt><dd>Photoshop / Illustrator / Figma / Chat GPT / Gemini / Claude</dd></div>
+      </dl>
+    </div>
+
+    <div class="projects" id="projects">
+      <p class="projects-label">PROJECTS</p>
+      <ul class="cards">
+        <li><button class="card" data-project="mucha">
+          <span class="card-no">01</span>
+          <span class="card-name">Diptyque ×<br>Alphonse Mucha</span>
+          <span class="card-scope">라벨 · 패키지 · 포스터</span>
+          <span class="card-go">VIEW <i aria-hidden="true">→</i></span>
+        </button></li>
+        <li><button class="card" data-project="xiaomi">
+          <span class="card-no">02</span>
+          <span class="card-name">Xiaomi<br>Brand Redesign</span>
+          <span class="card-scope">로고 · 패키지 · 포스터 · 옥외</span>
+          <span class="card-go">VIEW <i aria-hidden="true">→</i></span>
+        </button></li>
+        <li><button class="card" data-project="komorebi">
+          <span class="card-no">03</span>
+          <span class="card-name">Komorebi<br>by 동일</span>
+          <span class="card-scope">리브랜딩 · 브랜드 아이덴티티</span>
+          <span class="card-go">VIEW <i aria-hidden="true">→</i></span>
+        </button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<!-- Project detail -->
+<div id="detail" class="detail" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <header class="detail-bar">
+    <button id="dBack" class="back">← BACK</button>
+    <span id="dLabel" class="dim"></span>
+  </header>
+  <div class="detail-scroll" id="dScroll">
+    <div class="detail-head">
+      <p id="dNo" class="eyebrow"></p>
+      <h2 id="dTitle" class="d-title"></h2>
+      <p id="dBody" class="d-body"></p>
+      <dl id="dMeta" class="meta"></dl>
+    </div>
+    <div id="dGallery" class="gallery"></div>
+    <nav class="detail-foot">
+      <button id="dPrev" class="foot-btn"></button>
+      <button id="dNext" class="foot-btn"></button>
+    </nav>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
