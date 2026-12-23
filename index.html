@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2026 Portfolio — EUNGYO</title>
-<meta name="description" content="2026 Brand Design Portfolio — 이은교">
+<meta name="description" content="2026 Portfolio — 이은교. 브랜딩, 웹사이트, 포스터 작업">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
@@ -17,14 +17,14 @@
   <!-- 1. Cover -->
   <section id="cover" class="screen">
     <div class="bar"><span>2026 PORTFOLIO</span></div>
-    <h1 class="cover-title">2026<br>PORTFOLIO<br>BRAND DESIGN</h1>
-    <p class="cover-sub">BRAND · PACKAGE · POSTER DESIGN</p>
+    <h1 class="cover-title">2026<br>PORTFOLIO</h1>
+    <p class="cover-sub">BRANDING · WEBSITE · POSTER</p>
     <button id="toProfile" class="arrow" aria-label="다음 페이지로 이동">
       <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg>
     </button>
   </section>
 
-  <!-- 2. Eungyo + projects -->
+  <!-- 2. Eungyo + projects (tabs) -->
   <section id="profile" class="screen">
     <div class="bar"><span>2026 PORTFOLIO</span><span>02</span></div>
 
@@ -44,8 +44,13 @@
     </div>
 
     <div class="projects" id="projects">
-      <p class="projects-label">PROJECTS</p>
-      <ul class="cards">
+      <div class="tabs" role="tablist" aria-label="작업 분류">
+        <button class="tab" role="tab" id="tab-branding" data-tab="branding" aria-controls="panel-branding" aria-selected="true">브랜딩 <span class="tab-count">03</span></button>
+        <button class="tab" role="tab" id="tab-website" data-tab="website" aria-controls="panel-website" aria-selected="false" tabindex="-1">웹사이트 <span class="tab-count">02</span></button>
+        <button class="tab" role="tab" id="tab-poster" data-tab="poster" aria-controls="panel-poster" aria-selected="false" tabindex="-1">포스터 <span class="tab-count">01</span></button>
+      </div>
+
+      <ul class="cards" role="tabpanel" id="panel-branding" aria-labelledby="tab-branding">
         <li><button class="card" data-project="mucha">
           <span class="card-no">01</span>
           <span class="card-name">Diptyque ×<br>Alphonse Mucha</span>
@@ -65,6 +70,30 @@
           <span class="card-go">VIEW <i aria-hidden="true">→</i></span>
         </button></li>
       </ul>
+
+      <ul class="cards" role="tabpanel" id="panel-website" aria-labelledby="tab-website" hidden>
+        <li><button class="card" data-project="choker">
+          <span class="card-no">01</span>
+          <span class="card-name">Vivienne Westwood<br>Pearl Choker</span>
+          <span class="card-scope">상품 상세페이지 · 반응형 웹</span>
+          <span class="card-go">VIEW <i aria-hidden="true">→</i></span>
+        </button></li>
+        <li><button class="card" data-project="knit">
+          <span class="card-no">02</span>
+          <span class="card-name">Greige<br>Round-neck Knit</span>
+          <span class="card-scope">상품 상세페이지 · 반응형 웹</span>
+          <span class="card-go">VIEW <i aria-hidden="true">→</i></span>
+        </button></li>
+      </ul>
+
+      <ul class="cards" role="tabpanel" id="panel-poster" aria-labelledby="tab-poster" hidden>
+        <li><button class="card" data-project="stranger">
+          <span class="card-no">01</span>
+          <span class="card-name">Stranger Things<br>Moving Poster</span>
+          <span class="card-scope">무빙 웹 포스터 · 인터랙션</span>
+          <span class="card-go">VIEW <i aria-hidden="true">→</i></span>
+        </button></li>
+      </ul>
     </div>
   </section>
 
@@ -80,11 +109,14 @@
     <div class="detail-head">
       <p id="dNo" class="eyebrow"></p>
       <h2 id="dTitle" class="d-title"></h2>
-      <p id="dBody" class="d-body"></p>
+      <div class="d-side">
+        <p id="dBody" class="d-body"></p>
+        <p id="dLinks" class="d-links"></p>
+      </div>
       <dl id="dMeta" class="meta"></dl>
     </div>
     <div id="dGallery" class="gallery"></div>
-    <nav class="detail-foot">
+    <nav class="detail-foot" id="dFoot" aria-label="다른 프로젝트">
       <button id="dPrev" class="foot-btn"></button>
       <button id="dNext" class="foot-btn"></button>
     </nav>
