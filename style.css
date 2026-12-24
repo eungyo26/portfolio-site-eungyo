@@ -80,7 +80,7 @@ dt { font-size: 12px; letter-spacing: .12em; font-weight: 500; color: var(--dim)
 .meta dt { margin-bottom: 6px; padding: 0; }
 .gallery { display: grid; gap: clamp(32px, 7vh, 80px); max-width: 1080px; margin: 0 auto; }
 .gallery figure { background: #0b0b0b; }
-.gallery img { display: block; width: 100%; height: auto; }
+.gallery img, .gallery video { display: block; width: 100%; height: auto; }
 .gallery figcaption { padding: 8px 2px 0; font-size: 12px; letter-spacing: .12em; font-weight: 500; color: var(--dim); }
 
 /* Website / poster showcase */
@@ -94,7 +94,36 @@ dt { font-size: 12px; letter-spacing: .12em; font-weight: 500; color: var(--dim)
 .view { height: min(68vh, 580px); overflow-y: auto; border: 1px solid var(--line); scrollbar-width: thin; scrollbar-color: #888 #fff; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 3.4vw, 56px); }
 .poster { width: 100%; max-width: 520px; margin: 0 auto; }
+.trim { position: relative; overflow: hidden; aspect-ratio: 1065 / 1442; }
+.gallery .trim > * { position: absolute; left: 0; top: -1.9%; width: 101.9%; height: 103.4%; max-width: none; }
 .board { width: 100%; max-width: 780px; margin: 0 auto; }
+
+/* AI 활용 방식 */
+.ai { --dim: rgba(255,255,255,.65); min-width: 0; word-break: keep-all; font-weight: 400; }
+.ai-head { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 24px clamp(24px, 5vw, 72px); align-items: end; margin-bottom: clamp(40px, 7vh, 72px); }
+.ai-label { margin-bottom: 16px; font-size: 14px; font-weight: 400; color: var(--dim); }
+.ai-title { font-weight: 300; font-size: clamp(26px, 2.7vw, 42px); line-height: 1.35; letter-spacing: -.03em; white-space: pre-line; }
+.ai-flow { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ai-flow li { position: relative; display: flex; flex-direction: column; padding: 24px 28px 0 0; border-top: 1px solid var(--fg); }
+.ai-flow li + li::before { content: '→'; position: absolute; top: -13px; left: -30px; padding: 0 8px; background: var(--bg); font-size: 16px; line-height: 26px; }
+.ai-flow li:last-child { padding-right: 0; }
+.ai-step { font-size: 14px; color: var(--dim); }
+.ai-tool { margin-top: 6px; font-size: clamp(21px, 1.75vw, 27px); font-weight: 400; letter-spacing: -.01em; }
+.ai-note { margin: 18px 0 28px; font-size: 14px; line-height: 1.8; color: rgba(255,255,255,.85); }
+.ai-io { margin-top: auto; }
+.ai-io > div { display: grid; grid-template-columns: 40px 1fr; padding: 12px 0; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.6; }
+.ai-io dt { padding-top: 2px; font-size: 13px; letter-spacing: 0; }
+.ai-sub { margin: 56px 0 16px; font-size: 17px; font-weight: 400; }
+.ai-steps { list-style: none; border-bottom: 1px solid var(--line); }
+.ai-steps li { display: grid; grid-template-columns: 24px 130px minmax(0, 1fr) auto; gap: 16px; align-items: baseline; padding: 17px 0; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.6; }
+.ai-steps strong { font-weight: 400; }
+.ai-num, .ai-who { color: var(--dim); }
+.ai-who { font-size: 14px; }
+.ai-steps .by-ai .ai-who { padding: 2px 12px; background: var(--fg); color: var(--bg); font-weight: 500; }
+.ai-results { border-bottom: 1px solid var(--line); }
+.ai-results > div { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 32px; padding: 17px 0; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.6; }
+.ai-results dt { padding: 0; font-size: 15px; font-weight: 400; letter-spacing: 0; color: var(--fg); }
+.ai-results dd { color: rgba(255,255,255,.7); }
 
 .detail-foot[hidden] { display: none; }
 .detail-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: clamp(80px, 16vh, 180px); }
@@ -116,6 +145,13 @@ dt { font-size: 12px; letter-spacing: .12em; font-weight: 500; color: var(--dim)
   .devices, .pair { grid-template-columns: 1fr; gap: 48px; }
   .device.mobile { width: min(250px, 76%); margin: 0 auto; }
   .view { height: 56vh; }
+  .ai-head, .ai-flow { grid-template-columns: 1fr; }
+  .ai-flow { gap: 48px; }
+  .ai-flow li { padding-right: 0; }
+  .ai-flow li + li::before { content: '↓'; top: -38px; left: 0; padding: 0; }
+  .ai-steps li { grid-template-columns: 20px minmax(0, 1fr) auto; gap: 4px 12px; }
+  .ai-steps .ai-desc { grid-column: 2 / -1; grid-row: 2; color: rgba(255,255,255,.7); }
+  .ai-results > div { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   html, .detail-scroll { scroll-behavior: auto; }
