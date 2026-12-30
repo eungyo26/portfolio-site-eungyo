@@ -65,7 +65,7 @@ let W = 0, H = 0, mob = false, pin = 0, ratio = 1, T = 0, auto = 0, skip = 0, la
 function size() {
   const w = document.documentElement.clientWidth, h = $("#stage").clientHeight;
   if (w === W && h === H) { out.style.height = home.offsetHeight + pin + "px"; return; }
-  W = w; H = h; mob = W <= 760; pin = still ? 0 : (mob ? 2 : 3) * H;
+  W = w; H = h; mob = W <= 760; pin = still ? 0 : (mob ? 3 : 6) * H; /* 인트로 스크롤 길이: 늘리면 천천히 넘어갑니다 */
   ratio = Math.min(2, devicePixelRatio || 1); cv.width = W * ratio; cv.height = H * ratio;
   out.style.height = home.offsetHeight + pin + "px";
 }
@@ -128,7 +128,8 @@ let drawn = "";
 function loop(now) {
   const dt = Math.min(.1, (now - last) / 1000); last = now;
   if (auto < M.auto && scrollY < 4) { auto += dt; T = Math.min(auto, M.auto); }
-  else { auto = M.auto; const g = goal(); T += (g - T) * (1 - Math.exp(-dt * (scrollY > pin + 40 ? 22 : 9))); if (Math.abs(g - T) < .004) T = g; }
+  else { auto = M.auto; const g = goal(); const past = scrollY > pin + 40, d = (g - T) * (1 - Math.exp(-dt * (past ? 22 : 6))), top = past ? 99 : 4 * dt;
+    T += clamp(d, -top, top); /* 트랙패드로 세게 넘겨도 1초에 4초 분량까지만 움직입니다 */ if (Math.abs(g - T) < .004) T = g; }
   const key = T + "|" + scrollY + "|" + W + "|" + H; /* 멈춰 있으면 다시 그리지 않습니다 */
   if (key !== drawn || skip) { drawn = key; render(T, now); }
   requestAnimationFrame(loop);
