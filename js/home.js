@@ -137,12 +137,16 @@ function render(t, now) {
   if (skip && since > 1.2) skip = 0;
 }
 const goal = () => M.auto + clamp(scrollY / pin) * (M.end - M.auto);
+/* 스크롤 안내: 한 번 스크롤하면 다시 나오지 않습니다 */
+const hint = $("#hint"); let moved = false;
 let drawn = "";
 function loop(now) {
   const dt = Math.min(.1, (now - last) / 1000); last = now;
   if (auto < M.auto && scrollY < 4) { auto += dt; T = Math.min(auto, M.auto); }
   else { auto = M.auto; const g = goal(); const past = scrollY > pin + 40, d = (g - T) * (1 - Math.exp(-dt * (past ? 22 : 6))), top = past ? 99 : 4 * dt;
     T += clamp(d, -top, top); /* 트랙패드로 세게 넘겨도 1초에 4초 분량까지만 움직입니다 */ if (Math.abs(g - T) < .004) T = g; }
+  if (scrollY >= 4) moved = true;
+  if (hint) hint.classList.toggle("on", !moved && auto >= M.auto - .4);
   const key = T + "|" + scrollY + "|" + W + "|" + H; /* 멈춰 있으면 다시 그리지 않습니다 */
   if (key !== drawn || skip) { drawn = key; render(T, now); }
   requestAnimationFrame(loop);
