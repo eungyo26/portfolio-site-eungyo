@@ -21,7 +21,7 @@ for (let i = 0, wide = false; i < WORKS.length; wide = !wide) {
 }
 const count = {};
 WORKS.forEach(w => count[w.field] = (count[w.field] || 0) + 1);
-$("#count").innerHTML = Object.entries(count).map(([k, v]) => `<li>${esc(k)} ${v}</li>`).join("");
+$("#count").innerHTML = Object.entries(count).map(([k, v]) => `<li><button type="button" data-field="${esc(k)}">${esc(k)} ${v}<span class="hide"> 작업으로 이동</span></button></li>`).join("");
 $("#grid").innerHTML = WORKS.map((w, i) => {
   const n = layout[i].n;
   return `<li class="card${n === 2 ? " w2" : n === 1 ? " w1" : ""}"><a href="${link(w)}">${thumb(w, `(max-width:760px) 92vw, ${n === 2 ? 41 : 27}vw`, true)}<span class="cp"><strong>${esc(w.name)}</strong>${esc(w.field)}</span></a></li>`;
@@ -155,6 +155,17 @@ document.addEventListener("click", e => {
   const a = e.target.closest('a[href="index.html#work"],a[href="#about"],a[href="#work"]'); if (!a) return;
   e.preventDefault();
   if (a.hash === "#about") { toGrid(pin, false); $("#about").scrollIntoView(); } else toGrid(pin, scrollY < pin);
+});
+/* 캡슐 태그: 그 분야의 첫 작업을 화면 맨 위로 올리고, 다른 분야는 잠깐 흐리게 합니다 */
+let dim = 0;
+$("#count").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const f = b.dataset.field, k = WORKS.findIndex(w => w.field === f);
+  if (scrollY < pin) toGrid(pin, false);
+  scrollTo({ top: pin + cards[k].getBoundingClientRect().top - home.getBoundingClientRect().top - 32, behavior: still ? "auto" : "smooth" });
+  $("a", cards[k]).focus({ preventScroll: true });
+  cards.forEach((c, i) => c.classList.toggle("dim", WORKS[i].field !== f));
+  clearTimeout(dim); dim = setTimeout(() => cards.forEach(c => c.classList.remove("dim")), 2200);
 });
 /* 키보드로 카드에 들어오면 인트로를 건너뜁니다 */
 $("#grid").addEventListener("focusin", e => { if (!still && scrollY < pin - 2) { toGrid(); e.target.scrollIntoView({ block: "nearest" }); } });
