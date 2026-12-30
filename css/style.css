@@ -35,9 +35,9 @@ dialog nav a.s:first-of-type{margin-top:32px}
 #cv{position:absolute;left:0;top:0;width:100%;height:100%}
 .low{position:fixed;z-index:20;left:0;right:0;bottom:32px;padding:0 max(20px,5.556vw);display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:500;pointer-events:none}
 #go{margin-left:auto;pointer-events:auto;font-weight:700;border-radius:26px;padding:0 24px;min-height:48px;background:#1C1C1C;color:#fff;transition:opacity .3s,visibility .3s}
-.gh{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:40px}
+.gh{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-bottom:40px}
 .gh h2,.about h2{font-size:40px;line-height:1.3;font-weight:700}
-.gh p{font-size:15px;font-weight:500;color:#4A4A4A}
+.gh ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}.gh li{padding:7px 16px;border-radius:99px;background:#fff;font-size:15px;line-height:1.5;font-weight:500;color:#1D1D1D;white-space:nowrap}
 .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:64px 32px;list-style:none}
 .card{grid-column:span 2}
 .card.w2{grid-column:span 3}.card.w1{grid-column:span 6}
@@ -116,7 +116,7 @@ figcaption{text-align:center;font-size:16px;font-weight:500;margin-top:16px;line
  #home{padding:88px 20px 0}
  .big{font-size:31.8vw}
  .low{padding:0 20px;justify-content:center;bottom:max(24px,env(safe-area-inset-bottom))}.low span{display:none}#go{margin:0}
- .gh{display:block;margin-bottom:28px}.gh h2,.about h2{font-size:28px}
+ .gh{display:block;margin-bottom:28px}.gh ul{gap:6px;margin-top:14px}.gh li{padding:5px 12px;font-size:14px}.gh h2,.about h2{font-size:28px}
  .grid{gap:40px;grid-template-columns:1fr}.card,.card.w2,.card.w1{grid-column:auto}
  .w1 .th{aspect-ratio:4/3}
  .w1 .duo .b{width:54.3%;left:41.4%;top:35.8%}.w1 .duo .f{width:61.4%;left:9.9%;top:17.3%}
@@ -151,3 +151,13 @@ figcaption{text-align:center;font-size:16px;font-weight:500;margin-top:16px;line
 /* 카드뉴스 첫 화면의 가로 위치 */
 .hero.cards{--x0:-10.28%;--x1:20.28%;--x2:50.83%;--x3:81.39%;overflow:hidden}
 @media(max-width:760px){.hero.cards{--x0:-45.9%;--x1:19.23%;--x2:84.4%}}
+/* 상세 페이지를 열 때 제목과 첫 사진이 잔잔하게 들어옵니다. 스크롤 움직임은 work.js 의 motion() 에 있습니다. */
+#main{overflow-x:clip}
+@media(prefers-reduced-motion:no-preference){
+ .head p,.head h1{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}.head h1{animation-delay:.08s}
+ .hero:not(.cards):not(.duo) img{animation:settle 1.4s cubic-bezier(.2,.7,.2,1) both}
+ .hero.cards img,.hero.duo img{animation:rise 1.1s cubic-bezier(.2,.7,.2,1) .15s both}
+ .hero.cards img:nth-child(2),.hero.duo .f{animation-delay:.23s}.hero.cards img:nth-child(3){animation-delay:.31s}.hero.cards img:nth-child(4){animation-delay:.39s}
+}
+@keyframes rise{from{translate:0 40px;opacity:0}}
+@keyframes settle{from{scale:1.06}}
