@@ -21,7 +21,7 @@ for (let i = 0, wide = false; i < WORKS.length; wide = !wide) {
 }
 const count = {};
 WORKS.forEach(w => count[w.field] = (count[w.field] || 0) + 1);
-$("#count").textContent = Object.entries(count).map(([k, v]) => k + " " + v).join(" · ");
+$("#count").innerHTML = Object.entries(count).map(([k, v]) => `<li>${esc(k)} ${v}</li>`).join("");
 $("#grid").innerHTML = WORKS.map((w, i) => {
   const n = layout[i].n;
   return `<li class="card${n === 2 ? " w2" : n === 1 ? " w1" : ""}"><a href="${link(w)}">${thumb(w, `(max-width:760px) 92vw, ${n === 2 ? 41 : 27}vw`, true)}<span class="cp"><strong>${esc(w.name)}</strong>${esc(w.field)}</span></a></li>`;
@@ -59,6 +59,14 @@ function merge(w, i) {
   }
   strip[i] = c;
 }
+/* srcset으로 고른 사진은 naturalWidth가 실제 픽셀 수와 달라서, 띠에 쓰기 전에 크기가 정해진 그림으로 옮깁니다 */
+function bake(i) {
+  const m = strip[i]; if (m.getContext) return m;
+  if (!m.complete || !m.naturalWidth) return null;
+  const c = document.createElement("canvas"); c.width = mob ? 800 : 1200; c.height = c.width * m.naturalHeight / m.naturalWidth;
+  const g = c.getContext("2d"); g.imageSmoothingQuality = "high"; g.drawImage(m, 0, 0, c.width, c.height);
+  return strip[i] = c;
+}
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let W = 0, H = 0, mob = false, pin = 0, ratio = 1, T = 0, auto = 0, skip = 0, last = 0;
 
@@ -76,21 +84,26 @@ function ribbon(t) {
   if (t <= M.lead[0][0] || t >= M.lead[M.lead.length - 1][0]) return;
   const L = lead(t), s = mob ? .45 : W / 1440, F = M.F * s, R = M.R * s, hh = M.ch * s / 2, pt = M.pitch * (H / 900) * (mob ? .8 : 1), half = M.cw / M.R / 2, N = mob ? 28 : 48;
   const P = (a, v) => { const k = F / (F - R * Math.cos(a)); return [W / 2 + R * Math.sin(a) * k, H / 2 + (pt * a / (2 * Math.PI) + v * hh) * k]; };
-  const order = strip.map((g, c) => [Math.cos(L + c * M.step), L + c * M.step, g]).sort((x, y) => x[0] - y[0]);
+  const order = strip.map((g, c) => [Math.cos(L + c * M.step), L + c * M.step, bake(c)]).sort((x, y) => x[0] - y[0]);
   for (const [, a, g] of order) {
-    const iw = g.naturalWidth || (g.getContext ? g.width : 0), ih = g.naturalHeight || g.height;
-    if (!iw) continue;
+    if (!g) continue;
+    const iw = g.width, ih = g.height;
     const e = []; for (let i = 0; i <= N; i++) { const x = a - half + 2 * half * i / N; e.push([P(x, -1), P(x, 1)]); }
     const xs = e.flat().map(p => p[0]), ys = e.flat().map(p => p[1]);
     if (Math.max(...xs) < 0 || Math.min(...xs) > W || Math.max(...ys) < 0 || Math.min(...ys) > H) continue;
+    /* 카드 모양대로 잘라 가장자리를 매끈하게 하고, 조각은 위아래로 1px씩 넉넉히 그립니다 */
+    cx.save(); cx.setTransform(r, 0, 0, r, 0, 0); cx.beginPath();
+    e.forEach((p, i) => cx[i ? "lineTo" : "moveTo"](p[0][0], p[0][1])); for (let i = N; i >= 0; i--) cx.lineTo(e[i][1][0], e[i][1][1]);
+    cx.closePath(); cx.clip();
     const w = iw / N, flip = e[N / 2 + 1][0][0] < e[N / 2 - 1][0][0];
     for (let i = 0; i < N; i++) {
       const p = flip ? e[i + 1] : e[i], q = flip ? e[i] : e[i + 1], dx = q[0][0] - p[0][0];
       if (Math.abs(dx) < .05) continue;
       const sx = (flip ? N - 1 - i : i) * w, k = 1 + .7 / Math.abs(dx);
-      cx.setTransform(r * dx * k / w, r * (q[0][1] - p[0][1]) * k / w, 0, r * (p[1][1] - p[0][1]) / ih, r * p[0][0], r * p[0][1]);
+      cx.setTransform(r * dx * k / w, r * (q[0][1] - p[0][1]) * k / w, 0, r * (p[1][1] - p[0][1] + 2) / ih, r * p[0][0], r * (p[0][1] - 1));
       cx.drawImage(g, sx, 0, Math.min(w, iw - sx), ih, 0, 0, w, ih);
     }
+    cx.restore();
   }
 }
 function put(k, p, dx, dy, rot) {

@@ -30,4 +30,52 @@ else {
     <a class="next" href="${link(next)}"><div><p class="label">다음 작업</p><h2>${esc(next.name)}</h2><small>${esc(next.field)}</small></div>${thumb(next, "(max-width:760px) 92vw, 41vw")}</a>
     <nav class="foot" aria-label="작업 이동"><a href="${link(prev)}">이전: ${esc(prev.name)}</a><a href="index.html#work">작업 전체 보기</a></nav>`;
   setupMenu();
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) motion();
+}
+
+/* 스크롤 움직임: 인트로처럼 사진이 기울어져 올라와 제자리에 맞춰집니다. 자리 잡은 뒤에는 움직이지 않습니다.
+   세기를 바꾸려면 아래 숫자만 고치면 됩니다. */
+function motion() {
+  const S = { up: 80, side: 36, tilt: 9, turn: 8, zoom: 1.08, text: 32, range: .42, speed: 1.5 };
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const top = el => { let y = 0; for (; el; el = el.offsetParent) y += el.offsetTop; return y; }; /* transform의 영향을 받지 않는 위치 */
+  let items = [];
+  const add = (el, kind, dir = 0, wait = 0, box = el) => items.push({ el, box, kind, dir, wait, p: 0 });
+  document.querySelectorAll(".info,.txt").forEach(b => [...b.children].forEach((el, i) => add(el, "text", 0, i * .15)));
+  document.querySelectorAll(".steps li,.links,.note,.next>div").forEach(el => add(el, "text"));
+  document.querySelectorAll(".row").forEach(r => {
+    const f = [...r.children], n = f.length;
+    f.forEach((el, i) => r.classList.contains("bleed") ? add($("img", el), "zoom", 0, 0, el) : add(el, "photo", n > 1 ? i / (n - 1) * 2 - 1 : 0, i * .1));
+  });
+  add($(".next .th"), "photo", 1);
+
+  function draw(o) {
+    const s = o.el.style, r = (1 - o.p) ** 3, k = innerWidth <= 760 ? .55 : 1;
+    if (o.p >= 1) { s.transform = s.opacity = s.willChange = ""; return; }
+    s.willChange = "transform,opacity";
+    if (o.kind === "zoom") { s.transform = `scale(${1 + (S.zoom - 1) * r})`; return; }
+    s.opacity = clamp(o.p / .25);
+    s.transform = o.kind === "text" ? `translateY(${S.text * k * r}px)`
+      : `perspective(1200px) translate(${o.dir * S.side * k * r}px,${S.up * k * r}px) rotateX(${-S.tilt * r}deg) rotateY(${-o.dir * S.turn * r}deg)`;
+  }
+  let last = performance.now(), raf = 0;
+  function step(now) {
+    const dt = Math.min(.1, (now - last) / 1000), H = innerHeight, bottom = scrollY + H >= document.documentElement.scrollHeight - 4;
+    last = now; let busy = false;
+    for (const o of items) {
+      const g = bottom ? 1 : clamp((scrollY + H * .96 - top(o.box)) / (H * S.range) - o.wait);
+      if (g > o.p) {
+        o.p += Math.min((g - o.p) * (1 - Math.exp(-dt * 7)), S.speed * dt);
+        if (g - o.p < .004) o.p = g;
+        if (o.p < g) busy = true;
+        draw(o);
+      }
+    }
+    items = items.filter(o => o.p < 1);
+    raf = busy ? requestAnimationFrame(step) : 0;
+  }
+  const wake = () => { if (!raf && items.length) { last = performance.now(); raf = requestAnimationFrame(step); } };
+  items.forEach(draw); wake();
+  addEventListener("scroll", wake, { passive: true }); addEventListener("resize", wake);
+  addEventListener("beforeprint", () => { items.forEach(o => { o.p = 1; draw(o); }); items = []; });
 }
